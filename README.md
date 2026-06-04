@@ -142,84 +142,11 @@ pytest -v
 pytest --html=reports/report.html --self-contained-html
 ```
 
----
-
-## 📊 Test Reports
-
-After running tests with the HTML report flag, open the report:
-
-```
-reports/report.html
-```
-
-Open this file in any browser to view detailed test results including pass/fail status, execution time, and error logs.
-
----
-
-## 🏗️ Framework Architecture
-
-### Page Object Model (POM)
-
-Each web page is represented as a class inside the `pages/` directory:
-
-- **`base_page.py`** — Contains common methods shared across all pages (click, type, wait, etc.)
-- **`home_page.py`** — Locators and actions for the Flipkart home page
-- **`search_page.py`** — Locators and actions for search results
-- **`product_details_page.py`** — Locators and actions for product detail view
-- **`cart_page.py`** — Locators and actions for the shopping cart
-
-### Conftest & Fixtures
-
-`conftest.py` manages:
-- Browser driver initialization (setup)
-- Browser teardown after tests
-- Shared fixtures available across all test files
-
-### Utilities
-
-- **`PropertyLoader.py`** — Reads key-value pairs from `config.cfg` using `configparser`
-- **`webUtils.py`** — Reusable helper methods (scrolling, waits, screenshots, etc.)
-
----
-
-## 📝 Writing a New Test
-
-1. Create a new page object in `pages/` if needed
-2. Add your test file under `tests/` with the prefix `test_`
-3. Use the driver fixture from `conftest.py`
-4. Follow this pattern:
-
-```python
-# tests/test_example.py
-class TestExample:
-    def test_sample(self, setup):
-        driver = setup
-        home = home_page(driver)
-        home.search_product("laptop")
-        assert "laptop" in driver.title.lower()
-```
-
----
-
-## 📦 Dependencies
-
-Key packages from `requirements.txt`:
-
-```
-selenium
-pytest
-pytest-html
-configparser
-```
-
----
-
 ## 👤 Author
 
-**Your Name**  
-Framework built for automated testing of [Flipkart](https://www.flipkart.com)
-
----
+**Sandeep Shinde**
+- GitHub: [@stshinde8485](https://github.com/stshinde8485)
+- Email: stshinde8485@gmail.com
 
 ## 📄 License
 
