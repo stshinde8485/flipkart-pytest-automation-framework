@@ -18,3 +18,8 @@ Thumbs.db
 
 # Logs
 *.log
+# Browser drivers
+driver/
+
+# Screenshots
+reports/screenshots/
